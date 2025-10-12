@@ -7,12 +7,15 @@ const audience = process.env.COGNITO_CLIENT_ID
 const jwks = issuer ? createRemoteJWKSet(new URL(`${issuer}/.well-known/jwks.json`)) : null
 
 export async function middleware(req) {
+
   const { pathname } = new URL(req.url)
+   console.log(`[${pathname}] hit`, new Date().toISOString(), 'PORT=', process.env.PORT)
 
   // Only allow framework assets and the auth endpoints without a session
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon') ||
+    pathname.startsWith('/api/health') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/api/auth/callback')
   ) {
