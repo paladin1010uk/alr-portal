@@ -6,6 +6,7 @@ const issuer = process.env.COGNITO_ISSUER
 const audience = process.env.COGNITO_CLIENT_ID
 const jwks = issuer ? createRemoteJWKSet(new URL(`${issuer}/.well-known/jwks.json`)) : null
 
+
 export async function middleware(req) {
 
   const { pathname } = new URL(req.url)
@@ -38,5 +39,5 @@ export async function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico).*)'], // protect everything except assets
+  matcher: ['/((?!_next|favicon\\.ico|_health\\.txt|api/health).*)', '/((?!_next|favicon.ico).*)'], // protect everything except assets
 }
